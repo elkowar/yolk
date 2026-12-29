@@ -81,9 +81,15 @@ Providing the string `"~/.config/foot"` is shorthand for `#{ ".": "~/.config/foo
 Either `"put"` or `"merge"`. Defaults to `put`.
 
 - In **put** mode, yolk will create a symlink for each mapping from egg directory entry to target path.
+For a directory mapping, the target is a single symlink to the whole directory.
+For example, with `targets: "~/.config/foot"`, `~/.config/foot` itself is a symlink.
+The files inside it are accessed through that link, so adding a file to the egg
+makes it visible at the target without creating a separate symlink for each file.
 If a directory or file already exists, Yolk will refuse to create the symlink.
 
-- In **merge** mode, yolk will merge the directory structures during deployment.
+- In **merge** mode, Yolk descends into existing target directories and links
+their missing entries. This lets files from the egg coexist with unrelated files
+in the same directory.
 This means, if you want to use a stow-style approach, and have the egg directory mirror your home directory structure, you can use
 `"~"` (or `#{".": "~"}`) as the targets value.
 
